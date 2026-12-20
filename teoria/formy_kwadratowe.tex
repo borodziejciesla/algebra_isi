@@ -1,0 +1,1084 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{float}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+\title{Formy kwadratowe}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\section{Definicja formy kwadratowej}
+
+Formą kwadratową nazywamy funkcję $Q:\mathbb R^n\rightarrow\mathbb R$
+określoną wzorem
+\[
+    Q(x)=x^TAx,
+\]
+gdzie $A=[a_{ij}]$ jest symetryczną macierzą rzeczywistą, czyli
+$A=A^T$.
+
+Dla
+\[
+    x=
+    \begin{bmatrix}
+        x_1\\
+        x_2\\
+        \vdots\\
+        x_n
+    \end{bmatrix}
+\]
+można ją zapisać w rozwiniętej postaci:
+\[
+    Q(x)
+    =
+    \sum_{i=1}^{n}a_{ii}x_i^2
+    +
+    2\sum_{i<j}a_{ij}x_ix_j.
+\]
+Na przykład dla $n=3$:
+\[
+    Q(x_1,x_2,x_3)
+    =
+    a_{11}x_1^2+a_{22}x_2^2+a_{33}x_3^2
+    +2a_{12}x_1x_2
+    +2a_{13}x_1x_3
+    +2a_{23}x_2x_3.
+\]
+
+\subsection{Jednoznaczność macierzy}
+
+Jeżeli macierzą formy jest $B$, niekoniecznie symetryczną, to
+\[
+    x^TBx=x^T\frac{B+B^T}{2}x.
+\]
+Dlatego do postaci formy kwadratowej zawsze wybiera się jej
+jednoznacznie określoną część symetryczną.
+
+Elementy macierzy $A$ wyznacza się następująco:
+\begin{itemize}
+    \item $a_{ii}$ jest współczynnikiem przy $x_i^2$,
+    \item $a_{ij}=a_{ji}$ jest połową współczynnika przy $x_ix_j$,
+          gdy $i\neq j$.
+\end{itemize}
+
+\section{Zmiana zmiennych i kongruencja macierzy}
+
+Po podstawieniu
+\[
+    x=Py,
+\]
+gdzie $P$ jest macierzą odwracalną, otrzymujemy
+\[
+    Q(Py)=(Py)^TA(Py)=y^T(P^TAP)y.
+\]
+Nową macierzą formy jest więc
+\[
+    \boxed{A'=P^TAP}.
+\]
+Macierze $A$ i $A'$ nazywamy kongruentnymi, ale nie są one na ogół
+podobne w sensie macierzowym. Macierz $P$ opisuje zmianę współrzędnych
+w tej samej przestrzeni, nie zmianę bazy operatora liniowego.
+
+\subsection{Postać przekątniowa}
+
+Jeżeli dobierzemy macierz $P$ tak, aby
+\[
+    P^TAP=\operatorname{diag}(d_1,d_2,\ldots,d_n),
+\]
+to forma przyjmie postać
+\[
+    Q(y)=d_1y_1^2+d_2y_2^2+\cdots+d_ny_n^2.
+\]
+Tę postać nazywamy postacią przekątniową lub postacią kanoniczną
+w sensie algebraicznym.
+
+\subsection{Sprowadzenie metodą wartości własnych}
+
+Ponieważ macierz $A$ jest rzeczywista i symetryczna, istnieje macierz
+ortogonalna $Q$ taka, że
+\[
+    Q^TAQ
+    =
+    \operatorname{diag}(\lambda_1,\ldots,\lambda_n),
+\]
+gdzie $\lambda_i$ są wartościami własnymi macierzy $A$.
+
+Jeżeli podstawimy
+\[
+    x=Qy,
+\]
+otrzymamy
+\[
+    \boxed{
+        Q(y)=\sum_{i=1}^{n}\lambda_i y_i^2
+    }.
+\]
+Macierz $Q$ należy utworzyć z znormalizowanych wektorów własnych
+tworzących ortonormalną bazę $\mathbb R^n$.
+
+Ta metoda jest szczególnie wygodna wtedy, gdy trzeba jednocześnie
+zinterpretować kierunki główne formy.
+
+\subsection{Sprowadzenie metodą Lagrange'a}
+
+Metoda Lagrange'a polega na kolejnym uzupełnianiu kwadratów.
+
+Załóżmy najpierw, że $a_{11}\neq0$. Wtedy
+\[
+    Q(x)
+    =
+    a_{11}
+    \left(
+        x_1+\frac{a_{12}}{a_{11}}x_2+\cdots+
+        \frac{a_{1n}}{a_{11}}x_n
+    \right)^2
+    +
+    Q_1(x_2,\ldots,x_n).
+\]
+Wprowadzamy zmienne
+\[
+    y_1=x_1+\sum_{j=2}^{n}\frac{a_{1j}}{a_{11}}x_j,
+    \qquad
+    y_i=x_i\quad\text{dla }i\geq2.
+\]
+Po podstawieniu pozostaje forma o $n-1$ zmiennych. Procedurę powtarzamy,
+aż wszystkie zmienne zostaną wyłączone.
+
+Jeżeli $a_{11}=0$, ale $a_{ii}\neq0$, zmieniamy kolejność zmiennych
+tak, aby niezerowy element kwadratowy znalazł się na pozycji $(1,1)$.
+
+Jeżeli wszystkie elementy diagonalne są zerowe, a $a_{ij}\neq0$, stosujemy
+podstawienie
+\[
+    x_i=y_i+y_j,
+    \qquad
+    x_j=y_i-y_j,
+\]
+a pozostałe zmienne pozostawiamy bez zmian. Wtedy
+\[
+    2a_{ij}x_ix_j
+    =
+    2a_{ij}(y_i^2-y_j^2),
+\]
+więc pojawia się niezerowy współczynnik przy kwadratach.
+
+\section{Określoność formy kwadratowej}
+
+Niech $Q(x)=x^TAx$, gdzie $A$ jest symetryczna.
+
+\begin{description}
+    \item[Ściśle dodatnio określona:] $Q(x)>0$ dla każdego $x\neq0$.
+    \item[Dodatnio określona półściśle:] $Q(x)\geq0$ dla każdego $x$
+    oraz istnieje niezerowe $x$ takie, że $Q(x)=0$.
+    \item[Ściśle ujemnie określona:] $Q(x)<0$ dla każdego $x\neq0$.
+    \item[Ujemnie określona półściśle:] $Q(x)\leq0$ dla każdego $x$
+    oraz istnieje niezerowe $x$, dla którego $Q(x)=0$.
+    \item[Nieokreślona:] istnieją $u,v$ takie, że
+    $Q(u)>0$ oraz $Q(v)<0$.
+\end{description}
+
+\subsection{Określoność przez wartości własne}
+
+Niech $\lambda_1,\ldots,\lambda_n$ będą wartościami własnymi macierzy $A$.
+Wtedy:
+\[
+\begin{array}{rll}
+    \lambda_i>0\ \text{dla wszystkich }i
+        &\Rightarrow& A\text{ jest ścisle dodatnio określona},\\
+    \lambda_i\geq0\ \text{dla wszystkich }i
+        &\Rightarrow& A\text{ jest dodatnio półokreślona},\\
+    \lambda_i<0\ \text{dla wszystkich }i
+        &\Rightarrow& A\text{ jest ścisle ujemnie określona},\\
+    \lambda_i\leq0\ \text{dla wszystkich }i
+        &\Rightarrow& A\text{ jest ujemnie półokreślona},\\
+    \text{istnieją }i,j:\lambda_i>0,\lambda_j<0
+        &\Rightarrow& A\text{ jest nieokreślona}.
+\end{array}
+\]
+
+\subsection{Kryterium Sylvestera}
+
+Niech
+\[
+    \Delta_k=
+    \begin{vmatrix}
+        a_{11}&\cdots&a_{1k}\\
+        \vdots&\ddots&\vdots\\
+        a_{k1}&\cdots&a_{kk}
+    \end{vmatrix},
+    \qquad k=1,\ldots,n,
+\]
+będą wiodącymi minorami macierzy $A$.
+
+\begin{itemize}
+    \item Forma jest ścisle dodatnio określona wtedy i tylko wtedy,
+    gdy
+    \[
+        \Delta_k>0\quad\text{dla }k=1,\ldots,n.
+    \]
+    \item Forma jest ścisle ujemnie określona wtedy i tylko wtedy,
+    gdy
+    \[
+        (-1)^k\Delta_k>0\quad\text{dla }k=1,\ldots,n,
+    \]
+    czyli
+    \[
+        \Delta_1<0,\quad\Delta_2>0,\quad\Delta_3<0,\ldots
+    \]
+\end{itemize}
+
+Do badania półokreśloności same kryterium Sylvestera dla wiodących
+minorów nie wystarcza. Należy sprawdzić wszystkie minory główne
+lub wykorzystać wartości własne albo postać kanoniczną.
+
+\section{Bezwładność formy kwadratowej}
+
+Niech postać kanoniczna formy będzie
+\[
+    Q(y)=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_{p+q}^2,
+\]
+gdzie nie ma współczynników przy pozostałych zmiennych.
+
+Trójkę
+\[
+    (p,q,r)
+\]
+nazywamy bezwładnością formy, gdzie:
+\begin{itemize}
+    \item $p$ -- liczba współczynników dodatnich,
+    \item $q$ -- liczba współczynników ujemnych,
+    \item $r=n-p-q$ -- liczba współczynników zerowych.
+\end{itemize}
+
+Prawo bezwładności Sylvestera mówi, że liczby $p$ i $q$ nie zależą
+od sposobu sprowadzenia formy do postaci przekątniowej za pomocą
+odwracalnej zmiany zmiennych.
+
+\section{Przykład}
+
+Rozważmy formę
+\[
+    Q(x_1,x_2)=x_1^2+2x_1x_2+x_2^2.
+\]
+Jej macierz wynosi
+\[
+    A=
+    \begin{bmatrix}
+        1&1\\
+        1&1
+    \end{bmatrix}.
+\]
+
+\subsection{Metoda uzupełnienia kwadratu}
+
+Ponieważ
+\[
+    Q=(x_1+x_2)^2,
+\]
+po podstawieniu
+\[
+    y_1=x_1+x_2,
+    \qquad
+    y_2=x_2
+\]
+otrzymujemy postać
+\[
+    Q=y_1^2.
+\]
+
+Bezwładność formy to $(1,0,1)$, więc forma jest dodatnio półokreślona.
+Istnieją niezerowe wektory, np. $(1,-1)^T$, dla których
+\[
+    Q(1,-1)=0.
+\]
+
+\subsection{Sprawdzenie przez wartości własne}
+
+Wielomian charakterystyczny macierzy $A$ wynosi
+\[
+    \det(A-\lambda I)
+    =
+    \det
+    \begin{bmatrix}
+        1-\lambda&1\\
+        1&1-\lambda
+    \end{bmatrix}
+    =
+    \lambda(\lambda-2).
+\]
+Zatem wartości własne to $\lambda_1=2$ i $\lambda_2=0$, co potwierdza,
+że forma jest dodatnio półokreślona.
+
+\section{Interpretacja geometryczna}
+
+Zbiór
+\[
+    Q(x)=c
+\]
+w dwóch wymiarach tworzy jedną z krzywych stożkowych:
+\begin{itemize}
+    \item dla macierzy dodatnio określonej -- elipsę,
+    \item dla macierzy nieokreślonej -- hiperbolę,
+    \item dla macierzy półokreślonej -- parę równoległych prostych
+    albo prostą, co zależy od ranku i stałej $c$.
+\end{itemize}
+
+\subsection{Naszkicowanie wykresu formy nieokreślonej}
+
+Forma nieokreślona przyjmuje zarówno wartości dodatnie, jak i ujemne.
+W przypadku dwóch zmiennych jej poziomicę
+\[
+    Q(x)=x^TAx=c,\qquad c\neq0,
+\]
+można często narysować jako hiperbolę. Jeżeli $c=0$, poziomicą
+jest zazwyczaj para prostych przechodzących przez początek układu.
+
+Zakładamy, że $A$ jest symetryczna i sprowadzamy ją do postaci
+kanonicznej za pomocą znormalizowanych wektorów własnych:
+\[
+    Q(y)=\lambda_1y_1^2+\lambda_2y_2^2,
+    \qquad
+    x=Qy,
+\]
+gdzie $\lambda_1>0$ i $\lambda_2<0$ dla formy nieokreślonej.
+
+W układzie osi kierunkowych postacią poziomicy jest
+\[
+    \frac{y_1^2}{c/\lambda_1}
+    +
+    \frac{y_2^2}{c/\lambda_2}
+    =1.
+\]
+Ponieważ $\lambda_2<0$, równanie można zapisać jako
+\[
+    \boxed{
+        \frac{y_1^2}{a^2}-\frac{y_2^2}{b^2}=1
+        \qquad\text{dla }c>0
+    }
+\]
+lub
+\[
+    \boxed{
+        -\frac{y_1^2}{a^2}+\frac{y_2^2}{b^2}=1
+        \qquad\text{dla }c<0,
+    }
+\]
+gdzie
+\[
+    a^2=\frac{|c|}{\lambda_1},
+    \qquad
+    b^2=\frac{|c|}{|\lambda_2|}.
+\]
+
+\subsubsection{Krok po kroku}
+
+\begin{enumerate}
+    \item Wyznaczamy macierz symetryczną formy i jej wartości własne.
+    \item Sprawdzamy, że istnieje jedna wartość dodatnia i jedna ujemna.
+    \item Wyznaczamy znormalizowane wektory własne $v_1$ i $v_2$.
+    Są one najważniejsze dla szkicu, ponieważ wskazują nowe, naturalne
+    osie układu współrzędnych. Oś o kierunku $v_1$ odpowiada dodatniej
+    wartości własnej $\lambda_1$, a oś o kierunku $v_2$ -- ujemnej
+    wartości własnej $\lambda_2$.
+    Jeżeli wektor własny nie ma wygodnej postaci, np.
+    $v=(1,2)^T/\sqrt5$, szkicujemy najpierw prostą przechodzącą przez
+    początek o tym kierunku, a dopiero potem krzywą.
+    \item W układzie o osi $v_1$ i $v_2$ zapisujemy prostą postać
+    kanoniczną.
+    \item Jeżeli $c>0$, rysujemy gałęzie hiperboli przecinające oś
+    równoległą do $v_1$. Jeżeli $c<0$, gałęzie przecinają oś równoległą
+    do $v_2$.
+    \item Jeśli to wymagane, wyznaczamy asymptoty:
+    \[
+        y_2=\pm\frac ba y_1
+        \quad\text{dla}\quad
+        \frac{y_1^2}{a^2}-\frac{y_2^2}{b^2}=1,
+    \]
+    lub
+    \[
+        y_1=\pm\frac ab y_2
+        \quad\text{dla}\quad
+        -\frac{y_1^2}{a^2}+\frac{y_2^2}{b^2}=1.
+    \]
+\end{enumerate}
+
+\subsubsection{Przypadek zerowego poziomu}
+
+Gdy $c=0$, równanie
+\[
+    \lambda_1y_1^2+\lambda_2y_2^2=0
+\]
+z $\lambda_1>0$ i $\lambda_2<0$ można zapisać jako iloczyn dwóch prostych:
+\[
+    y_2=\pm\sqrt{\frac{\lambda_1}{-\lambda_2}}\,y_1.
+\]
+Te dwie proste są asymptotami rodziny hiperbol
+\[
+    x^TAx=c
+\]
+i są kierunkami, w których forma przyjmuje wartość zero.
+
+\subsubsection{Przykład}
+
+Rozważmy formę
+\[
+    Q(x_1,x_2)=x_1^2-x_2^2.
+\]
+Macierz tej formy ma postać
+\[
+    A=
+    \begin{bmatrix}
+        1&0\\
+        0&-1
+    \end{bmatrix}.
+\]
+Wartości własne to $1$ i $-1$, a wektory własne to odpowiednio
+\[
+    v_1=(1,0)^T,\qquad v_2=(0,1)^T.
+\]
+
+Poziomica $Q(x)=1$ to
+\[
+    x_1^2-x_2^2=1,
+\]
+czyli hiperbola ośrodkowa w punkcie $(0,0)$, z wierzchołkami
+$(-1,0)$ i $(1,0)$ oraz asymptotami
+\[
+    x_2=\pm x_1.
+\]
+
+Poziomica $Q(x)=-1$ to
+\[
+    -x_1^2+x_2^2=1,
+\]
+czyli hiperbola o wierzchołkach $(0,-1)$ i $(0,1)$.
+Poziomica $Q(x)=0$ jest natomiast prostsza:
+\[
+    x_1^2-x_2^2=(x_1-x_2)(x_1+x_2)=0,
+\]
+więc składa się z dwóch prostych
+\[
+    x_2=x_1,\qquad x_2=-x_1.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,>=Latex]
+    \draw[->] (-3,0)--(3,0) node[right] {$x_1$};
+    \draw[->] (0,-3)--(0,3) node[above] {$x_2$};
+    \draw[domain=-1.75:1.75,samples=80,very thick,blue]
+        plot ({cosh(\x)},{sinh(\x)});
+    \draw[domain=-1.75:1.75,samples=80,very thick,blue]
+        plot ({-cosh(\x)},{sinh(\x)});
+    \draw[domain=-1.75:1.75,samples=80,very thick,orange]
+        plot ({sinh(\x)},{cosh(\x)});
+    \draw[domain=-1.75:1.75,samples=80,very thick,orange]
+        plot ({sinh(\x)},{-cosh(\x)});
+    \draw[dashed,gray] (-2.7,-2.7)--(2.7,2.7);
+    \draw[dashed,gray] (-2.7,2.7)--(2.7,-2.7);
+    \fill (-1,0) circle (1.5pt);
+    \fill (1,0) circle (1.5pt);
+    \fill (0,-1) circle (1.5pt);
+    \fill (0,1) circle (1.5pt);
+    \node[blue] at (2.2,1.7) {$x_1^2-x_2^2=1$};
+    \node[orange] at (1.6,2.5) {$x_1^2-x_2^2=-1$};
+\end{tikzpicture}
+\caption{Poziomice nieokreślonej formy $Q(x_1,x_2)=x_1^2-x_2^2$
+dla wartości $1$ i $-1$. Przerywane proste to asymptoty
+$x_2=\pm x_1$ oraz kierunki zerowe formy.}
+\end{figure}
+
+\subsubsection{Przykład obróconej hiperboli}
+
+Teraz rozważmy formę
+\[
+    Q(x_1,x_2)
+    =
+    \frac12x_1^2+3x_1x_2+\frac12x_2^2
+    =
+    x^T
+    \begin{bmatrix}
+        1/2&3/2\\
+        3/2&1/2
+    \end{bmatrix}
+    x.
+\]
+Wyraz mieszany oznacza, że osie główne hiperboli nie pokrywają się
+ze standardowymi osiami współrzędnych.
+
+Macierz ma wartości własne $2$ i $-1$, a znormalizowane wektory własne:
+\[
+    v_+=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},
+    \qquad
+    v_-=\frac1{\sqrt2}\begin{bmatrix}-1\\1\end{bmatrix}.
+\]
+Wektor $v_+$ wskazuje kierunek, w którym forma jest dodatnia, a $v_-$
+-- kierunek ujemny. Po zmianie współrzędnych
+\[
+    x=y_1v_++y_2v_-
+\]
+forma przyjmuje postać
+\[
+    Q=2y_1^2-y_2^2.
+\]
+
+Dla poziomicy $Q=1$ dostajemy
+\[
+    2y_1^2-y_2^2=1
+    \quad\Longleftrightarrow\quad
+    \frac{y_1^2}{1/2}-\frac{y_2^2}{1}=1.
+\]
+Wierzchołki leżą więc w kierunku $v_+$, w odległości
+$1/\sqrt2$ od początku:
+\[
+    \pm\frac1{\sqrt2}v_+.
+\]
+W przeciwieństwie do przykładu osiowego, kierunek ten jest obrócony
+o $45^\circ$ względem osi $x_1$. Asymptoty wynikają z poziomicy $Q=0$:
+\[
+    x_2=(-3+2\sqrt2)x_1,
+    \qquad
+    x_2=(-3-2\sqrt2)x_1.
+\]
+Zwróć uwagę, że asymptoty nie są osiami własnymi. Wektory własne
+wyznaczają główny kierunek hiperboli, a asymptoty wyznaczają graniczne
+kierunki, do których zbliżają się jej gałęzie.
+
+Parametrycznie gałęzie poziomicy $Q=1$ można zapisać jako
+\[
+    x(t)=\pm\frac{\cosh(t)}{\sqrt2}v_+ + \sinh(t)v_-.
+\]
+Ta postać pokazuje bezpośrednio, że obie gałęzie otwierają się wzdłuż
+$v_+$, czyli wektora własnego odpowiadającego dodatniej wartości własnej.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Latex]
+    \draw[->] (-3.4,0)--(3.4,0) node[right] {$x_1$};
+    \draw[->] (0,-3.4)--(0,3.4) node[above] {$x_2$};
+    \draw[dashed,gray] ({-3},{-3*(-3+2*sqrt(2))})--
+        ({3},{3*(-3+2*sqrt(2))});
+    \draw[dashed,gray] ({-0.55},{-0.55*(-3-2*sqrt(2))})--
+        ({0.55},{0.55*(-3-2*sqrt(2))});
+    \draw[densely dashed,teal] (-2.2,-2.2)--(2.2,2.2);
+    \draw[densely dashed,orange] (2.2,-2.2)--(-2.2,2.2);
+    \draw[domain=-1.6:1.6,samples=100,smooth,very thick,blue]
+        plot ({cosh(\x)/2-sinh(\x)/sqrt(2)},
+              {cosh(\x)/2+sinh(\x)/sqrt(2)});
+    \draw[domain=-1.6:1.6,samples=100,smooth,very thick,blue]
+        plot ({-cosh(\x)/2-sinh(\x)/sqrt(2)},
+              {-cosh(\x)/2+sinh(\x)/sqrt(2)});
+    \fill ({1/2},{1/2}) circle (1.7pt);
+    \fill ({-1/2},{-1/2}) circle (1.7pt);
+    \draw[->,very thick,teal] (0,0)--(1.05,1.05)
+        node[above left] {$v_+=\frac1{\sqrt2}(1,1)^T$};
+    \draw[->,very thick,orange] (0,0)--(-0.75,0.75)
+        node[above left] {$v_-=\frac1{\sqrt2}(-1,1)^T$};
+    \node[blue] at (1.45,2.9) {$Q(x)=1$};
+\end{tikzpicture}
+\caption{Obrócona hiperbola poziomicy $Q(x)=1$. Niebieskie gałęzie
+otwierają się wzdłuż turkusowego wektora własnego $v_+$.
+Pomarańczowa strzałka oznacza drugi wektor własny $v_-$.
+Szare linie przerywane są asymptotami, a kolorowe linie przerywane
+wskazują kierunki własne.}
+\end{figure}
+
+\subsection{Naszkicowanie wykresu formy określonej}
+
+Jeżeli macierz formy jest ścisle dodatnio określona, to
+\[
+    Q(x)=x^TAx>0
+    \qquad\text{dla każdego }x\neq0.
+\]
+Wykres powierzchniowy $z=Q(x_1,x_2)$ jest wtedy misą otwartą ku górze,
+której jedyny punkt najniższy znajduje się w początku układu.
+Poziomica
+\[
+    Q(x_1,x_2)=c,\qquad c>0,
+\]
+jest elipsą. Poziomica dla $c=0$ zawiera tylko punkt $(0,0)$.
+
+Jeżeli macierz formy jest ścisle ujemnie określona, to wykres
+$z=Q(x_1,x_2)$ jest misą otwartą ku dołowi. Poziomica
+\[
+    Q(x_1,x_2)=c,\qquad c<0,
+\]
+jest elipsą, natomiast położenie takiego samego kształtu dla dodatnich
+wartości $c$ jest niemożliwe.
+
+\subsubsection{Krok po kroku: wykres poziomicowy}
+
+\begin{enumerate}
+    \item Wyznaczamy macierz symetryczną $A$ formy.
+    \item Wyznaczamy wartości własne $A$.
+    \begin{itemize}
+        \item gdy wszystkie są dodatnie -- forma jest dodatnio określona,
+        \item gdy wszystkie są ujemne -- forma jest ujemnie określona.
+    \end{itemize}
+    \item Wyznaczamy znormalizowane wektory własne $v_1,v_2$.
+    Są one najważniejsze dla szkicu. Wektor $v_1$ wyznacza jedną oś
+    główną elipsy, a $v_2$ -- drugą oś. Ponieważ macierz jest symetryczna,
+    obie osi są prostopadłe. Ich kierunki nie zależą od wartości $c$
+    poziomicy.
+    \item Wybieramy poziomicę $c$, np. $c=1$ dla formy dodatnio określonej
+    albo $c=-1$ dla formy ujemnie określonej.
+    \item Po przepisaniu formy do układu własnego
+    \[
+        \lambda_1y_1^2+\lambda_2y_2^2=c
+    \]
+    zapisujemy półosie:
+    \[
+        a=\sqrt{\frac{|c|}{|\lambda_1|}},
+        \qquad
+        b=\sqrt{\frac{|c|}{|\lambda_2|}}.
+    \]
+    \item Rysujemy elipsę o środku w punkcie $(0,0)$ i o osi równoległej
+    do $v_1$ o długości $2a$ oraz osi równoległej do $v_2$ o długości $2b$.
+\end{enumerate}
+
+\subsubsection{Przykład formy już zapisanej w postaci głównej}
+
+Rozważmy
+\[
+    Q(x_1,x_2)=x_1^2+4x_2^2.
+\]
+Wartości własne wynoszą $\lambda_1=1$ i $\lambda_2=4$, a kierunki
+główne to odpowiednio
+\[
+    v_1=(1,0)^T,\qquad v_2=(0,1)^T.
+\]
+
+Poziomica $Q(x)=4$ ma postać
+\[
+    x_1^2+4x_2^2=4
+    \quad\Longleftrightarrow\quad
+    \frac{x_1^2}{4}+\frac{x_2^2}{1}=1.
+\]
+Zatem półosie mają długości $a=2$ i $b=1$. Elipsa przecina oś $x_1$
+w punktach $(\pm2,0)$ i oś $x_2$ w punktach $(0,\pm1)$.
+
+Przy zmianie poziomicy nie trzeba ponownie wyznaczać kierunku:
+\[
+    Q(x)=c
+    \quad\Longleftrightarrow\quad
+    \frac{x_1^2}{c/1}+\frac{x_2^2}{c/4}=1.
+\]
+Większe $c$ wydłuża obie półosie w stałym stosunku.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+    \draw[->] (-3,0)--(3,0) node[right] {$x_1$};
+    \draw[->] (0,-2)--(0,2) node[above] {$x_2$};
+    \draw[very thick,blue] (0,0) ellipse[x radius=2,y radius=1];
+    \draw[dashed,gray] (-2.5,0)--(2.5,0);
+    \draw[dashed,gray] (0,-1.5)--(0,1.5);
+    \fill (-2,0) circle (1.5pt);
+    \fill (2,0) circle (1.5pt);
+    \fill (0,-1) circle (1.5pt);
+    \fill (0,1) circle (1.5pt);
+    \node[blue] at (2.2,1.2) {$x_1^2+4x_2^2=4$};
+\end{tikzpicture}
+\caption{Poziomicą formy dodatnio określonej $Q(x_1,x_2)=x_1^2+4x_2^2$
+dla $c=4$ jest elipsa. Oś długa jest zgodna z kierunkiem wektora własnego
+odpowiadającego wartości własnej $1$, a oś krótka -- z kierunkiem
+odpowiadającym wartości własnej $4$.}
+\end{figure}
+
+\subsubsection{Przykład obróconej elipsy}
+
+Rozważmy formę
+\[
+    Q(x)=
+    \begin{bmatrix}x_1&x_2\end{bmatrix}
+    \begin{bmatrix}
+        5&-2\\
+        -2&2
+    \end{bmatrix}
+    \begin{bmatrix}x_1\\x_2\end{bmatrix}.
+\]
+Po wymnożeniu macierzy:
+\[
+    Q(x_1,x_2)=5x_1^2-4x_1x_2+2x_2^2.
+\]
+Wyraz mieszany $-4x_1x_2$ jest sygnałem, że osie elipsy nie są
+równoległe do standardowych osi $x_1,x_2$.
+Macierz ma wartości własne $1$ i $6$, dlatego jest dodatnio określona.
+Wektory własne wyznaczone wcześniej są kierunkami półosi elipsy
+\[
+    v_1=\frac1{\sqrt5}(1,2)^T,
+    \qquad
+    v_2=\frac1{\sqrt5}(-2,1)^T.
+\]
+
+Dla poziomicy $Q(x)=6$ półosie mają długości
+\[
+    a=\sqrt{\frac6{1}}=\sqrt6
+    \quad\text{w kierunku }v_1,
+    \qquad
+    b=\sqrt{\frac6{6}}=1
+    \quad\text{w kierunku }v_2.
+\]
+Elipsa jest więc obrócona o kąt ustalony przez wektor $v_1$ względem osi
+$x_1$. Nie można jej narysować jako zwykłej elipsy o osi poziomej i pionowej
+bez przejścia do współrzędnych własnych $y=Q^Tx$.
+
+W układzie własnym równanie ma prostą postać
+\[
+    y_1^2+6y_2^2=6
+    \quad\Longleftrightarrow\quad
+    \frac{y_1^2}{6}+y_2^2=1.
+\]
+Dopiero po narysowaniu tej elipsy obracamy układ o $v_1$ i $v_2$
+i odczytujemy jej punkty we współrzędnych $(x_1,x_2)$.
+
+W tym przykładzie można narysować krzywą bezpośrednio w układzie $(x_1,x_2)$.
+Każdy jej punkt ma postać
+\[
+    x(t)=\sqrt6\cos(t)\,v_1+\sin(t)\,v_2,
+    \qquad 0\leq t\leq2\pi.
+\]
+Po wstawieniu wektorów własnych otrzymujemy
+\[
+    \begin{aligned}
+        x_1(t)&=\frac{\sqrt6\cos(t)-2\sin(t)}{\sqrt5},\\
+        x_2(t)&=\frac{2\sqrt6\cos(t)+\sin(t)}{\sqrt5}.
+    \end{aligned}
+\]
+Wartości $t=0$ i $t=\pi$ dają końce długiej osi $\pm\sqrt6\,v_1$,
+a $t=\pi/2$ i $t=3\pi/2$ -- końce krótkiej osi $\pm v_2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=Latex]
+    \draw[->] (-2.8,0)--(2.8,0) node[right] {$x_1$};
+    \draw[->] (0,-3.1)--(0,3.1) node[above] {$x_2$};
+    \draw[dashed,gray] (-1.25,-2.5)--(1.25,2.5);
+    \draw[dashed,gray] (2.5,-1.25)--(-2.5,1.25);
+    \draw[domain=0:360,samples=140,smooth,very thick,blue]
+        plot ({
+            (sqrt(6)*cos(\x)-2*sin(\x))/sqrt(5)
+        },{
+            (2*sqrt(6)*cos(\x)+sin(\x))/sqrt(5)
+        });
+    \draw[->,thick,teal] (0,0)--({0.65/sqrt(5)},{1.3/sqrt(5)})
+        node[above left] {$v_1$};
+    \draw[->,thick,orange] (0,0)--({-1.3/sqrt(5)},{0.65/sqrt(5)})
+        node[below left] {$v_2$};
+    \node[blue] at (1.35,-2.55) {$5x_1^2-4x_1x_2+2x_2^2=6$};
+\end{tikzpicture}
+\caption{Obrócona elipsa poziomicy $Q(x)=6$. Przerywane linie pokazują
+kierunki wektorów własnych; kolorowe strzałki oznaczają $v_1$ i $v_2$.
+Krzywa przecina te osie w końcach półosi o długościach $\sqrt6$ i $1$.}
+\end{figure}
+
+\subsection{Wyznaczanie osi elipsy}
+
+Niech $A$ będzie dodatnio określoną macierzą symetryczną i rozważmy
+poziomicę
+\[
+    x^TAx=c,
+    \qquad c>0.
+\]
+Najpierw wyznaczamy wektory własne macierzy $A$. Nie są one tylko
+obliczeniami pośrednimi -- wyznaczają osie elipsy:
+\[
+    Av_i=\lambda_i v_i,
+    \qquad
+    v_i\perp v_j\quad\text{dla }i\neq j.
+\]
+Wektor $v_i$ wskazuje kierunek osi, natomiast odpowiadająca mu wartość
+własna $\lambda_i$ określa, jak daleko elipsa sięga w tym kierunku.
+Osie elipsy są zatem dwoma prostymi
+\[
+    L_i=\{\alpha v_i:\alpha\in\mathbb R\}.
+\]
+Nie należy rysować tych osi jako dowolnych osi prostokątnego układu:
+ich kierunki są dokładnie kierunkami znormalizowanych wektorów własnych.
+
+Niech
+\[
+    Av_i=\lambda_i v_i,
+    \qquad
+    \|v_i\|=1,
+\]
+gdzie
+\[
+    0<\lambda_1\leq\lambda_2\leq\cdots\leq\lambda_n
+\]
+po uporządkowaniu rosnącym. Macierz utworzoną z wektorów $v_i$ oznaczamy
+\[
+    Q=[v_1\,v_2\,\cdots\,v_n].
+\]
+Po podstawieniu $x=Qy$ otrzymujemy
+\[
+    c=x^TAx=y^TQ^TAQy
+    =\lambda_1y_1^2+\cdots+\lambda_ny_n^2.
+\]
+W układzie współrzędnych związanym z wektorami własnymi równanie elipsy ma więc postać
+\[
+    \frac{y_1^2}{c/\lambda_1}
+    +
+    \frac{y_2^2}{c/\lambda_2}
+    +\cdots+
+    \frac{y_n^2}{c/\lambda_n}
+    =1.
+\]
+
+W przestrzeni $\mathbb R^2$ półosie elipsy mają długości
+\[
+    a=\sqrt{\frac{c}{\lambda_{\min}}},
+    \qquad
+    b=\sqrt{\frac{c}{\lambda_{\max}}},
+\]
+przy czym oś o długości $a$ jest równoległa do wektora własnego
+odpowiadającego najmniejszej wartości własnej $\lambda_{\min}$,
+a oś o długości $b$ -- do wektora własnego odpowiadającego
+największej wartości własnej $\lambda_{\max}$.
+
+Punkty końca osi można wyznaczyć jako
+\[
+    \pm\sqrt{\frac{c}{\lambda_{\min}}}\,v_{\min},
+    \qquad
+    \pm\sqrt{\frac{c}{\lambda_{\max}}}\,v_{\max}.
+\]
+Dodatnie i ujemne znaki oznaczają dwa przeciwległe końce tej samej osi.
+
+Dla macierzy
+\[
+    A=
+    \begin{bmatrix}
+        a&b\\
+        b&d
+    \end{bmatrix}
+\]
+kierunki osi są kierunkami wektorów własnych. Aby wyznaczyć je krok po
+kroku:
+\begin{enumerate}
+    \item wyznaczamy wartości własne z równania
+    \[
+        \det(A-\lambda I)=0,
+    \]
+    \item dla każdej wartości własnej rozwiązujemy
+    \[
+        (A-\lambda I)v=0,
+    \]
+    \item wektory własne normalizujemy,
+    \[
+        v_i=\frac{v_i}{\|v_i\|},
+    \]
+    \item środek elipsy ustawiamy w punkcie $(0,0)$, a osie rysujemy
+    w kierunkach $v_i$.
+\end{enumerate}
+Gdy elipsa dana jest przesuniętym równaniem
+\[
+    (x-x_0)^TA(x-x_0)=c,
+\]
+środek elipsy przesuwa się do $x_0$, a jej osie pozostają równoległe
+do wektorów własnych macierzy $A$.
+
+Zależność między wartością własną a długością półosi jest odwrotna:
+większa wartość własna oznacza większą odległość krzywej od początku
+w kierunku prostopadłym do osi, czyli krótszą półoś.
+
+\subsection{Iloraz Rayleigha}
+
+Dla macierzy symetrycznej $A\in\mathbb R^{n\times n}$ ilorazem
+Rayleigha nazywamy funkcję
+\[
+    R_A(x)=\frac{x^TAx}{x^Tx},
+    \qquad x\neq0.
+\]
+Jeżeli $x$ jest wektorem własnym macierzy $A$, to
+\[
+    Ax=\lambda x
+\]
+i iloraz przyjmuje wartość odpowiadającej wartości własnej:
+\[
+    R_A(x)
+    =
+    \frac{x^T\lambda x}{x^Tx}
+    =
+    \lambda.
+\]
+
+\subsubsection{Wyznaczanie wartości minimalnej i maksymalnej}
+
+Jeżeli
+\[
+    \lambda_{\min}\leq\lambda_2\leq\cdots
+    \leq\lambda_{\max},
+\]
+to twierdzenie o ilorazie Rayleigha mówi, że
+\[
+    \boxed{
+        \lambda_{\min}
+        =
+        \min_{x\neq0}R_A(x)
+        =
+        \min_{\|x\|=1}x^TAx
+    }
+\]
+oraz
+\[
+    \boxed{
+        \lambda_{\max}
+        =
+        \max_{x\neq0}R_A(x)
+        =
+        \max_{\|x\|=1}x^TAx.
+    }
+\]
+
+Minimum jest osiągane dla dowolnego znormalizowanego wektora własnego
+odpowiadającego $\lambda_{\min}$, a maksimum -- dla dowolnego
+znormalizowanego wektora własnego odpowiadającego $\lambda_{\max}$.
+
+\subsubsection{Wyznaczanie ekstremów krok po kroku}
+
+\begin{enumerate}
+    \item Wyznaczamy wielomian charakterystyczny
+    \[
+        \det(A-\lambda I)=0.
+    \]
+    \item Wybieramy najmniejszą i największą wartość własną.
+    \item Wyznaczamy odpowiadające im wektory własne z układu
+    \[
+        (A-\lambda I)v=0.
+    \]
+    \item Wektory normalizujemy:
+    \[
+        v_{\min}=\frac{v}{\|v\|},
+        \qquad
+        v_{\max}=\frac{w}{\|w\|}.
+    \]
+    \item Wtedy
+    \[
+        R_A(v_{\min})=\lambda_{\min},
+        \qquad
+        R_A(v_{\max})=\lambda_{\max}.
+    \]
+\end{enumerate}
+
+Przy dodatkowym ograniczeniu, że szukamy minimum lub maksimum na podprzestrzeni
+ortogonalnej do wcześniej wyznaczonego wektora, iloraz Rayleigha przyjmuje
+następną wartość własną w kolejności wielkości.
+
+\subsubsection{Przykład}
+
+Rozważmy macierz
+\[
+    A=
+    \begin{bmatrix}
+        5&-2\\
+        -2&2
+    \end{bmatrix}.
+\]
+Wielomian charakterystyczny ma postać
+\[
+    \det(A-\lambda I)
+    =
+    (5-\lambda)(2-\lambda)-4
+    =
+    \lambda^2-7\lambda+6
+    =
+    (\lambda-1)(\lambda-6).
+\]
+Zatem
+\[
+    \lambda_{\min}=1,
+    \qquad
+    \lambda_{\max}=6.
+\]
+
+Dla $\lambda=1$:
+\[
+    (A-I)v=
+    \begin{bmatrix}
+        4&-2\\
+        -2&1
+    \end{bmatrix}
+    v=0.
+\]
+Możemy wybrać
+\[
+    v_{\min}=\frac{1}{\sqrt5}
+    \begin{bmatrix}1\\2\end{bmatrix}.
+\]
+
+Dla $\lambda=6$:
+\[
+    (A-6I)v=
+    \begin{bmatrix}
+        -1&-2\\
+        -2&-4
+    \end{bmatrix}
+    v=0,
+\]
+więc wybieramy
+\[
+    v_{\max}=\frac{1}{\sqrt5}
+    \begin{bmatrix}-2\\1\end{bmatrix}.
+\]
+W konsekwencji
+\[
+    \min_{x\neq0}R_A(x)=1,
+    \qquad
+    \max_{x\neq0}R_A(x)=6.
+\]
+
+Poziomica
+\[
+    x^TAx=c
+\]
+ma w tym przykładzie półosie
+\[
+    \sqrt{\frac{c}{1}}=\sqrt c
+    \quad\text{w kierunku }
+    \frac{1}{\sqrt5}\begin{bmatrix}1\\2\end{bmatrix},
+\]
+oraz
+\[
+    \sqrt{\frac{c}{6}}
+    \quad\text{w kierunku }
+    \frac{1}{\sqrt5}\begin{bmatrix}-2\\1\end{bmatrix}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=1]
+    \draw[->] (-3,0)--(3,0) node[right] {$x_1$};
+    \draw[->] (0,-2.4)--(0,2.4) node[above] {$x_2$};
+    \draw[very thick,blue,rotate=35] (0,0) ellipse[x radius=2.2,y radius=1.1]
+        node[below left=0.25cm,rotate=-35] {$x^TAx=c$};
+    \draw[->,very thick,teal,rotate=35] (0,0)--(2.2,0)
+        node[midway,below] {$a=\sqrt{c/\lambda_1}$};
+    \draw[->,very thick,orange,rotate=35] (0,0)--(0,1.1)
+        node[midway,right] {$b=\sqrt{c/\lambda_2}$};
+    \node[gray] at (2.2,-1.8) {osie wyznaczają wektory własne};
+\end{tikzpicture}
+\caption{Poziomicą dodatnio określonej formy jest elipsa.
+Jej osi główna i poboczna są równoległe do znormalizowanych wektorów
+własnych macierzy formy. Długości półosi zależą od wartości własnych.}
+\end{figure}
+
+\section{Krótki schemat badania formy}
+
+\begin{enumerate}
+    \item Zapisać współczynniki w macierzy symetrycznej $A$.
+    \item Wyznaczyć wartości własne albo minory macierzy.
+    \item Sprowadzić formę do postaci przekątniowej metodą wartości
+    własnych lub uzupełnianiem kwadratów.
+    \item Odczytać liczbę współczynników dodatnich, ujemnych i zerowych.
+    \item Wyciągnąć wniosek o określoności formy i jej bezwładności.
+\end{enumerate}
+
+\end{document}
