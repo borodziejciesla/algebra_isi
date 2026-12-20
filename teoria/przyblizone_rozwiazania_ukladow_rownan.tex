@@ -1,0 +1,545 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\title{Przybliżone rozwiązania układów równań liniowych}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\section{Rzut ortogonalny -- podstawowe pojęcie}
+
+Niech $V$ będzie rzeczywistą przestrzenią wektorową z iloczynem
+skalarnym $\langle\cdot,\cdot\rangle$. Rzutem ortogonalnym punktu
+$v$ na podprzestrzeń $W$ nazywamy taki punkt $p=\operatorname{proj}_W(v)$,
+że
+\[
+    p\in W
+    \qquad\text{oraz}\qquad
+    v-p\perp W.
+\]
+Wówczas $p$ jest punktem $W$ najbliższym do $v$, czyli
+\[
+    \|v-p\|=\min_{w\in W}\|v-w\|.
+\]
+
+\subsection{Rzut na prostą}
+
+Jeżeli prosta przechodzi przez początek układu i ma kierunek
+$u\neq 0$, to
+\[
+    W=\operatorname{span}\{u\}
+    =\{\alpha u:\alpha\in\mathbb R\}.
+\]
+Rzut wektora $v$ na tę prostą jest równy
+\[
+    \boxed{
+        \operatorname{\Pi}_{u}v
+        =
+        \frac{\langle v,u\rangle}{\langle u,u\rangle}u
+        =
+        \frac{u^T v}{u^T u}\,u
+    }.
+\]
+Współczynnik $\alpha=(u^Tv)/(u^Tu)$ minimalizuje odległość
+\[
+    \|v-\alpha u\|.
+\]
+Nazywa się go optymalnym współczynnikiem tej aproksymacji.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+    \draw[->] (-0.5,0) -- (4.2,0) node[right] {$x_1$};
+    \draw[->] (0,-0.5) -- (0,3.4) node[above] {$x_2$};
+    \draw[thick,blue] (-0.3,-0.15) -- (4.0,2.0)
+        node[right] {$\operatorname{span}\{u\}$};
+    \draw[->,very thick,red] (0,0) -- (3.0,2.8) node[above right] {$v$};
+    \draw[->,very thick,teal] (0,0) -- (2.35,1.175)
+        node[midway,below] {$p=\operatorname{\Pi}_u v$};
+    \draw[dashed,thick,orange] (2.35,1.175) -- (3.0,2.8)
+        node[midway,right] {$r=v-p$};
+    \fill (2.35,1.175) circle (1.7pt);
+    \fill (3.0,2.8) circle (1.7pt);
+\end{tikzpicture}
+\caption{Rzut ortogonalny wektora $v$ na prostą generowaną przez $u$.
+Wektor reszty $r$ jest prostopadły do tej prostej.}
+\end{figure}
+
+Jeżeli wektor $u$ ma długość $1$, wzór upraszcza się do
+$\operatorname{\Pi}_{u}v=(u^Tv)u$. Wektor reszty
+\[
+    r=v-\operatorname{\Pi}_{u}v
+\]
+jest prostopadły do $u$, a jego norma jest odległością od prostej.
+
+\subsection{Rzut na hiperpłaszczyznę}
+
+Rozważmy hiperpłaszczyznę w $\mathbb R^n$ daną równaniem
+\[
+    H=\{x\in\mathbb R^n:n^Tx=c\},
+\]
+gdzie $n\neq 0$ jest wektorem normalnym, a $c\in\mathbb R$. Rzutem
+ortogonalnym punktu $v$ na $H$ jest
+\[
+    \boxed{
+        \operatorname{\Pi}_{H}v
+        =
+        v-\frac{n^Tv-c}{n^Tn}\,n
+    }.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+    \draw[->] (-0.5,0) -- (4.2,0) node[right] {$x_1$};
+    \draw[->] (0,-0.5) -- (0,3.4) node[above] {$x_2$};
+    \draw[very thick,blue] (-0.5,1) -- (4.2,1)
+        node[above right] {$H:n^Tx=c$};
+    \draw[->,very thick,red] (0,0) -- (2.1,2.8)
+        node[midway,left] {$v$};
+    \draw[->,very thick,teal] (0,0) -- (2.1,1)
+        node[below,midway] {$p=\operatorname{\Pi}_H v$};
+    \draw[dashed,thick,orange] (2.1,2.8) -- (2.1,1)
+        node[midway,right] {$v-p$};
+    \draw[->,thick,purple] (2.1,1) -- (2.1,2.0)
+        node[right] {$n$};
+    \fill (2.1,1) circle (1.7pt);
+    \fill (2.1,2.8) circle (1.7pt);
+\end{tikzpicture}
+\caption{Rzut punktu $v$ na hiperpłaszczyznę $H$.
+Poprawka jest równoległa do wektora normalnego $n$.}
+\end{figure}
+
+Kierunek korekty jest równoległy do wektora normalnego $n$, a licznik
+$n^Tv-c$ określa odchylenie $v$ od hiperpłaszczyzny.
+
+Gdy hiperpłaszczyzna przechodzi przez początek układu, czyli $c=0$, mamy
+\[
+    H=\{x:n^Tx=0\}
+    \quad\text{oraz}\quad
+    \operatorname{\Pi}_{H}v
+    =
+    v-\frac{n^Tv}{n^Tn}n.
+\]
+Oznacza to odejmowanie od $v$ jego rzutu na prostą generowaną przez $n$.
+
+Analogicznie można rzutować na dowolną podprzestrzeń $W$. Jeżeli
+kolumny macierzy $Q$ tworzą ortonormalną bazę $W$, to
+\[
+    \operatorname{\Pi}_W(v)=QQ^Tv.
+\]
+
+\section{Układ równań liniowych i przybliżenie}
+
+Dane są $A\in\mathbb R^{m\times n}$ oraz $y\in\mathbb R^m$. Układ
+\[
+    Ax=y
+\]
+ma jednoznaczne rozwiązanie wtedy, gdy $y$ należy do przestrzeni
+kolumnowej macierzy $A$ i układ kolumn $A$ jest liniowo niezależny.
+
+Jeżeli układ nie ma rozwiązania dokładnego, możemy szukać wektora $x$,
+który minimalizuje normę błędu:
+\[
+    \boxed{
+        \min_x \|Ax-y\|_2
+    }.
+\]
+Taka metoda nazywa się metodą najmniejszych kwadratów. Geometrycznie
+szukamy rzutu wektora $y$ na przestrzeń kolumnową
+\[
+    \operatorname{Col}(A)
+    =\{Ax:x\in\mathbb R^n\}.
+\]
+Niech
+\[
+    \widehat y=\operatorname{\Pi}_{\operatorname{Col}(A)}y.
+\]
+Wtedy optymalne przybliżenie spełnia
+\[
+    A\widehat x=\widehat y,
+\]
+a wektor reszt
+\[
+    r=y-A\widehat x
+\]
+jest ortogonalny do $\operatorname{Col}(A)$. Warunek ortogonalności
+\[
+    A^T(y-A\widehat x)=0
+\]
+daje równania normalne
+\[
+    \boxed{
+        A^TA\widehat x=A^Ty
+    }.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+    \draw[->] (-0.5,0) -- (4.2,0) node[right] {$y_1$};
+    \draw[->] (0,-0.5) -- (0,3.4) node[above] {$y_2$};
+    \draw[very thick,blue] (-0.3,-0.15) -- (4.0,2.0)
+        node[right] {$\operatorname{Col}(A)$};
+    \draw[->,very thick,red] (0,0) -- (3.0,2.8)
+        node[above right] {$y$};
+    \draw[->,very thick,teal] (0,0) -- (2.35,1.175)
+        node[midway,below] {$A\widehat x=\widehat y$};
+    \draw[dashed,very thick,orange] (2.35,1.175) -- (3.0,2.8)
+        node[midway,right] {$r=y-A\widehat x$};
+    \fill (2.35,1.175) circle (1.7pt);
+    \fill (3.0,2.8) circle (1.7pt);
+\end{tikzpicture}
+\caption{Metoda najmniejszych kwadratów jako rzut wektora $y$
+na przestrzeń kolumnową macierzy $A$.}
+\end{figure}
+
+\subsection{Więcej równań niż zmiennych -- układ nadokreślony}
+
+Jeżeli $m>n$, układ ma zazwyczaj nie więcej równań niż danych wystarczy
+do jednoznacznego określenia niewiadomych i najczęściej nie ma rozwiązania
+dokładnego. Problem sprowadza się do rzutu $y$ na $\operatorname{Col}(A)$.
+
+Jeżeli $\operatorname{rk}(A)=n$, kolumny macierzy $A$ są liniowo
+niezależne, macierz $A^TA$ jest odwracalna i
+\[
+    \boxed{
+        \widehat x=(A^TA)^{-1}A^Ty
+    }.
+\]
+Macierz
+\[
+    P_A=A(A^TA)^{-1}A^T
+\]
+jest macierzą rzutu ortogonalnego na $\operatorname{Col}(A)$.
+Wówczas $\widehat y=P_Ay$.
+
+Jeżeli $\operatorname{rk}(A)<n$, macierz $A^TA$ jest osobliwa i układ
+równań normalnych ma nieskończenie wiele rozwiązań. Wszystkie minimalizują
+jednak tę samą normę reszty.
+
+\subsection{Więcej zmiennych niż równań -- układ niedookreślony}
+
+Jeżeli $m<n$, układ ma zazwyczaj nieskończenie wiele dokładnych
+rozwiązań. Aby wskazać jedno z nich, można wybrać rozwiązanie o najmniejszej
+normie euklidesowej:
+\[
+    \boxed{
+        \min_x\|x\|_2
+        \quad\text{przy warunku}\quad Ax=y
+    }.
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.2cm,y=1.2cm,>=Latex]
+    \draw[->] (-0.5,0) -- (3.8,0) node[right] {$x_1$};
+    \draw[->] (0,-0.5) -- (0,3.8) node[above] {$x_2$};
+    \draw[very thick,blue] (-0.5,2.5) -- (2.5,-0.5)
+        node[right] {$Ax=y$};
+    \draw[dashed,gray] (0,0) circle (1.414);
+    \draw[->,very thick,teal] (0,0) -- (1,1)
+        node[midway,above left] {$x^\ast$};
+    \draw[dashed,thick,purple] (0,0) -- (-1,1);
+    \fill (1,1) circle (1.8pt) node[above right]
+        {najmniejsza norma};
+    \fill (2,0) circle (1.4pt) node[below right] {inne rozwiązanie};
+\end{tikzpicture}
+\caption{Układ niedookreślony: zbiór rozwiązań tworzy prostą.
+Wybieramy punkt tej prostej najbliższy początkowi układu.
+Na rysunku przyjęto przykład $x_1+x_2=2$, dla którego
+$x^\ast=(1,1)^T$.}
+\end{figure}
+
+Dla pełnego wierszowego rzędu $\operatorname{rk}(A)=m$ rozwiązanie o
+najmniejszej normie jest dane wzorem
+\[
+    \widehat x=A^T(AA^T)^{-1}y.
+\]
+Macierz $A^T(AA^T)^{-1}$ nazywamy prawostronną pseudoinwersją macierzy $A$.
+
+\section{Rozkład SVD i rozwiązania macierzy pseudoodwrotnej}
+
+Rozkład według wartości szczególnych macierzy $A\in\mathbb R^{m\times n}$ ma postać
+\[
+    A=U\Sigma V^T,
+\]
+gdzie $U\in\mathbb R^{m\times m}$ i $V\in\mathbb R^{n\times n}$ są macierzami
+ortogonalnymi, a $\Sigma\in\mathbb R^{m\times n}$ zawiera wartości szczególne
+$\sigma_1\geq\cdots\geq\sigma_r>0$, gdzie $r=\operatorname{rk}(A)$.
+
+\subsection{Jak krok po kroku wyznaczyć rozkład SVD}
+
+Niech $A\in\mathbb R^{m\times n}$.
+
+\begin{enumerate}
+    \item Obliczamy macierz $A^TA$. Jest ona symetryczna i półokreślona
+    dodatnio, więc jej wartości własne są nieujemne.
+
+    \item Wyznaczamy wartości własne $\lambda_1,\ldots,\lambda_n$
+    macierzy $A^TA$ oraz odpowiadające im ortonormalne wektory własne
+    $v_1,\ldots,v_n$.
+    Układamy wektory własne tak, aby
+    \[
+        \lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n\geq0.
+    \]
+    Otrzymane wektory tworzą macierz
+    \[
+        V=[v_1\ v_2\ \cdots\ v_n].
+    \]
+
+    \item Obliczamy wartości szczególne macierzy $A$:
+    \[
+        \sigma_i=\sqrt{\lambda_i}.
+    \]
+    Jeżeli $\lambda_i>0$, to $i$-ta kolumna macierzy $\Sigma$ ma
+    wartość $\sigma_i$ na pozycji $(i,i)$. Pozostałe wartości ustawiamy
+    na zero.
+\end{enumerate}
+
+Wartości niezerowe są położone na przekątnej macierzy
+\[
+    \Sigma=
+    \begin{bmatrix}
+        \sigma_1&0&\cdots&0\\
+        0&\sigma_2&\cdots&0\\
+        \vdots&\vdots&\ddots&\vdots\\
+        0&0&\cdots&\sigma_r\\
+        0&0&\cdots&0
+    \end{bmatrix}
+    \in\mathbb R^{m\times n}.
+\]
+W praktyce można najpierw policzyć rozkład pełny, a następnie pozostawić
+jedynie pierwsze $r$ wartości i odpowiadające im wektory.
+
+Dalsze kroki wyznaczania macierzy $U$ są następujące:
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Dla każdej niezerowej wartości szczególnej wyznaczamy
+    \[
+        u_i=\frac{Av_i}{\sigma_i},
+        \qquad i=1,\ldots,r.
+    \]
+    Wektory $u_i$ tworzą ortonormalną bazę przestrzeni kolumnowej
+    $\operatorname{Col}(A)$ i spełniają zależność
+    \[
+        Av_i=\sigma_i u_i.
+    \]
+
+    \item Uzupełniamy wektory $u_1,\ldots,u_r$ do ortonormalnej bazy
+    całej przestrzeni $\mathbb R^m$ przez dowolne wektory
+    ortogonalne do nich. Otrzymujemy
+    \[
+        U=[u_1\ u_2\ \cdots\ u_m].
+    \]
+
+    \item Zapisujemy wynik:
+    \[
+        A=U\Sigma V^T.
+    \]
+\end{enumerate}
+
+Można też postąpić odwrotnie: najpierw wyznaczyć ortonormalne
+wektory własne macierzy $AA^T$, traktując je jako macierz $U$, a potem
+obliczać
+\[
+    v_i=\frac{A^Tu_i}{\sigma_i}.
+\]
+Wybór jednej z tych metod zależy od tego, która macierz,
+$A^TA\in\mathbb R^{n\times n}$ czy $AA^T\in\mathbb R^{m\times m}$,
+jest mniejsza.
+
+Numerycznie ważne jest rozpoznanie rzędu:
+\[
+    r=\#\{\sigma_i:\sigma_i>\varepsilon\},
+\]
+gdzie $\varepsilon$ jest małą tolerancją, np. zależną od precyzji
+maszyny i rozmiaru macierzy. Wtedy wartości $\sigma_i\leq\varepsilon$
+traktujemy jako zerowe. Jest to szczególnie istotne, gdy macierz ma
+małe, ale niezerowe wartości szczególne i jest źle uwarunkowana.
+
+\subsection{Przykład wyznaczenia rozkładu SVD}
+
+Rozważmy macierz
+\[
+    A=
+    \begin{bmatrix}
+        3&0\\
+        4&0
+    \end{bmatrix}.
+\]
+
+\begin{enumerate}
+    \item Liczymy
+    \[
+        A^TA=
+        \begin{bmatrix}
+            25&0\\
+            0&0
+        \end{bmatrix}.
+    \]
+
+    \item Wartości własne tej macierzy to $\lambda_1=25$ oraz
+    $\lambda_2=0$. Wektory własne można wybrać jako
+    \[
+        v_1=
+        \begin{bmatrix}1\\0\end{bmatrix},
+        \qquad
+        v_2=
+        \begin{bmatrix}0\\1\end{bmatrix}.
+    \]
+    Zatem
+    \[
+        V=
+        \begin{bmatrix}
+            1&0\\
+            0&1
+        \end{bmatrix}.
+    \]
+
+    \item Jedyna niezerowa wartość szczególna wynosi
+    \[
+        \sigma_1=\sqrt{25}=5.
+    \]
+    Macierz przekątna ma postać
+    \[
+        \Sigma=
+        \begin{bmatrix}
+            5&0\\
+            0&0
+        \end{bmatrix}.
+    \]
+
+    \item Wyznaczamy pierwszy lewostronny wektor szczególny:
+    \[
+        u_1=\frac{Av_1}{\sigma_1}
+        =
+        \frac{1}{5}
+        \begin{bmatrix}3\\4\end{bmatrix}
+        =
+        \begin{bmatrix}3/5\\4/5\end{bmatrix}.
+    \]
+    Uzupełniamy go do bazy $\mathbb R^2$, np. wybierając
+    \[
+        u_2=
+        \begin{bmatrix}-4/5\\3/5\end{bmatrix}.
+    \]
+    Wektory są prostopadłe i unormowane, więc
+    \[
+        U=
+        \begin{bmatrix}
+            3/5&-4/5\\
+            4/5&3/5
+        \end{bmatrix}.
+    \]
+\end{enumerate}
+
+Można sprawdzić mnożenie:
+\[
+    U\Sigma V^T
+    =
+    \begin{bmatrix}
+        3/5&-4/5\\
+        4/5&3/5
+    \end{bmatrix}
+    \begin{bmatrix}
+        5&0\\
+        0&0
+    \end{bmatrix}
+    \begin{bmatrix}
+        1&0\\
+        0&1
+    \end{bmatrix}
+    =
+    \begin{bmatrix}
+        3&0\\
+        4&0
+    \end{bmatrix}
+    =A.
+\]
+
+Pseudoinwersję Moore'a--Penrose'a definiuje się jako
+\[
+    A^+=V\Sigma^+U^T,
+\]
+gdzie do $\Sigma^+$ wstawia się odwrotności niezerowych wartości szczególnych:
+\[
+    (\Sigma^+)_{ii}
+    =
+    \begin{cases}
+        1/\sigma_i,&\sigma_i>0,\\
+        0,&\sigma_i=0.
+    \end{cases}
+\]
+
+Pseudoinwersja może być stosowana zarówno dla układów nadokreślonych,
+jak i niedookreślonych:
+\[
+    \boxed{
+        x^\ast=A^+y
+    }.
+\]
+
+\subsection{Układ nadokreślony i rzut na $\operatorname{Col}(A)$}
+
+Dla dowolnego układu nadokreślonego $A^+y$ jest rozwiązaniem
+najmniejszych kwadratów. Jeżeli rząd kolumnowy macierzy jest pełny,
+\[
+    A^+=(A^TA)^{-1}A^T
+    \quad\text{i}\quad
+    x^\ast=(A^TA)^{-1}A^Ty.
+\]
+Rzut wektora $y$ na $\operatorname{Col}(A)$ ma postać
+\[
+    \widehat y=Ax^\ast=AA^+y.
+\]
+Macierz $AA^+$ jest macierzą rzutu ortogonalnego na przestrzeń kolumnową.
+SVD jest szczególnie użyteczne dla macierzy osobliwych i źle uwarunkowanych,
+ponieważ pozwala jawnie odrzucić lub stabilnie traktować bardzo małe
+wartości szczególne.
+
+\subsection{Układ niedookreślony i rozwiązanie o najmniejszej normie}
+
+Jeżeli układ jest zgodny i $\operatorname{rk}(A)=m$, rozwiązanie
+o najmniejszej normie jest
+\[
+    x^\ast=A^+y=A^T(AA^T)^{-1}y.
+\]
+Cały zbiór rozwiązań można wtedy zapisać jako
+\[
+    x=x^\ast+z,
+    \qquad z\in\operatorname{Ker}(A).
+\]
+Ponieważ $x^\ast\perp\operatorname{Ker}(A)$, rozwiązanie $x^\ast$
+ma najmniejszą normę spośród wszystkich rozwiązań.
+
+\section{Przegląd przypadków}
+
+\begin{center}
+\begin{tabular}{|p{0.19\linewidth}|p{0.31\linewidth}|p{0.38\linewidth}|}
+\hline
+\textbf{Przypadek} & \textbf{Szukane rozwiązanie} & \textbf{Wzór} \\
+\hline
+Dokładny układ & Rozwiązanie $Ax=y$ & Metoda eliminacji/Gaussa, rząd macierzy \\
+\hline
+$m>n$, pełny rząd kolumnowy & Najmniejsze kwadraty & $(A^TA)^{-1}A^Ty$ \\
+\hline
+$m>n$, osobliwy rząd & Najmniejsze kwadraty, stabilna wybór & $A^+y$ \\
+\hline
+$m<n$, pełny rząd wierszowy & Najmniejsza norma & $A^T(AA^T)^{-1}y$ \\
+\hline
+Ogólnie & Pseudoinwersja SVD & $A^+y$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
